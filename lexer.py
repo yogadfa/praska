@@ -11,7 +11,9 @@ def tokenize(source):
         "print":"PRINT",
         "println":"PRINTLN",
         "break":"BREAK",
-        "continue":"CONTINUE"
+        "continue":"CONTINUE",
+        "def":"DEF",
+        "return":"RETURN"
     }
     
     i = 0
@@ -90,7 +92,7 @@ def tokenize(source):
                 tokens.append(("ERROR_CHAR_NOT_DEFINED ", char_str))
             continue
             
-        elif char[0] in ("(",")","{","}"):
+        elif char[0] in ("(",")","{","}",","):
             char_str = char
 
             if char_str == "(":
@@ -101,6 +103,8 @@ def tokenize(source):
                 tokens.append(("LBRACE","{"))
             elif char_str == "}":
                 tokens.append(("RBRACE","}"))
+            elif char_str == ",":
+                tokens.append(("COMMA",","))
             else:
                 tokens.append(("ERROR_CHAR_NOT_DEFINED ", char_str))
         elif char[0] == ";":
