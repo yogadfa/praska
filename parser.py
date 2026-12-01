@@ -129,7 +129,7 @@ def statement(token,pos):
     elif token[pos][0] == "CONTINUE":
         return parse_continue(token, pos)
     elif token[pos][0] == "DEF":
-        parse_def(token, pos)
+        return parse_def(token, pos)
     else:
         return parse_assignment(token,pos)
 
@@ -300,10 +300,14 @@ def parse_def(token, pos):
                         raise SyntaxError("")
                 if pos < len(token) and token[pos][0] == "RPAREN":
                     pos +=1
-                    block, pos = parse_block(token, pos)
-                    
-                    return(("DEF", name, params, block), pos)
+                    if pos < len(token) and token[pos][0] == "LBRACE":
+                        block, pos = parse_block(token, pos)
+                    else:
+                        raise SyntaxError("Expected '{' after if")
+                else:
+                    raise SyntaxError("Expected ')' after def")
         else:
-            raise SyntaxError("")
+            raise SyntaxError("Expected '(' after if")
+        return(("DEF", name, params, block), pos)
     else:
-        raise SyntaxError("")
+        raise SyntaxError("Expected identifier after def")
