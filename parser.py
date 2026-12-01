@@ -128,6 +128,8 @@ def statement(token,pos):
         return parse_break(token,pos)
     elif token[pos][0] == "CONTINUE":
         return parse_continue(token, pos)
+    elif token[pos][0] == "DEF":
+        parse_def(token, pos)
     else:
         return parse_assignment(token,pos)
 
@@ -275,3 +277,33 @@ def parse_break(token, pos):
 def parse_continue(token, pos):
     pos += 1
     return ("CONTINUE","continue"),pos
+
+def parse_def(token, pos):
+    pos += 1
+    if pos < len(token) and token[pos][0] == "IDENTIFIER":
+        name = token[pos][1]
+        pos += 1
+        if pos < len(token) and token[pos][0] == "LPAREN":
+            pos += 1
+            params = []
+
+            if token[pos][0] != "RPAREN":
+                while True:
+                    if pos < len(token) and token[pos][0] == "IDENTIFIER":
+                        params.append(token[pos][1])
+                        pos += 1
+                        if pos < len(token) and token[pos][0] == "COMMA":
+                            pos += 1
+                        else:
+                            break
+                    else:
+                        raise SyntaxError("")
+                if pos < len(token) and token[pos][0] == "RPAREN":
+                    pos +=1
+                    block, pos = parse_block(token, pos)
+                    
+                    return(("DEF", name, params, block), pos)
+        else:
+            raise SyntaxError("")
+    else:
+        raise SyntaxError("")
