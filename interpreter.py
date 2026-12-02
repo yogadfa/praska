@@ -1,4 +1,6 @@
 var = {}
+functions = {}
+
 class BreakException(Exception):
     pass
 
@@ -169,5 +171,11 @@ def evaluate(node):
         raise BreakException()
     elif tipe == "CONTINUE":
         raise ContinueException()
+    elif tipe == "DEF":
+        name = node[1]
+        params = node[2]
+        block = node[3]
+
+        functions[name] = (params,block)
     else:
-        raise SyntaxError(f"Unknown node type '{type}'")
+        raise SyntaxError(f"Unknown node type '{tipe}'")

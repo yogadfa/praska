@@ -1,5 +1,4 @@
-def cetak(isi){
-	print(isi)
+def cetak(isi) {
+	println(isi)
 }
-
-cetak("tes")
+println(1)
